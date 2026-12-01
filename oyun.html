@@ -8,582 +8,558 @@
 
 <style>
 * {
- box-sizing:border-box;
+    box-sizing: border-box;
 }
 
 body {
- margin:0;
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#171447,#5635a5,#a34fc5);
- min-height:100vh;
- display:flex;
- justify-content:center;
- align-items:center;
- padding:20px;
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #171447, #5635a5, #a34fc5);
 }
 
 .game {
- background:white;
- color:#242044;
- width:100%;
- max-width:550px;
- padding:30px;
- border-radius:25px;
- box-shadow:0 15px 45px #0005;
- text-align:center;
+    width: 100%;
+    max-width: 550px;
+    padding: 30px;
+    background: white;
+    color: #242044;
+    border-radius: 25px;
+    box-shadow: 0 15px 45px #0005;
+    text-align: center;
 }
 
 h1 {
- color:#5635a5;
- font-size:30px;
+    color: #5635a5;
+    font-size: 30px;
 }
 
 h2 {
- font-size:24px;
-}
-
-.menu-buttons {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:15px;
- margin-top:35px;
-}
-
-.topic {
- padding:22px 10px;
- border:0;
- border-radius:15px;
- background:#713bc0;
- color:white;
- font-size:18px;
- font-weight:bold;
- cursor:pointer;
- transition:.2s;
-}
-
-.topic:hover {
- background:#51299b;
- transform:scale(1.04);
-}
-
-.topic:last-child {
- grid-column:1/3;
- width:65%;
- justify-self:center;
-}
-
-.info {
- display:flex;
- justify-content:center;
- margin:20px 0;
- font-weight:bold;
- color:#6336b5;
-}
-
-.bar {
- background:#eee;
- height:10px;
- border-radius:10px;
- overflow:hidden;
-}
-
-.progress {
- height:100%;
- width:0%;
- background:#8b4ee8;
- transition:.3s;
-}
-
-#question {
- font-size:24px;
- margin:30px 0;
- min-height:65px;
-}
-
-.answers {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-
-.answer {
- padding:17px 10px;
- border:2px solid #e5dafa;
- border-radius:13px;
- background:#f8f5ff;
- color:#39236d;
- font-size:18px;
- font-weight:bold;
- cursor:pointer;
- transition:.2s;
-}
-
-.answer:hover:not(:disabled) {
- background:#e9ddff;
- transform:scale(1.03);
-}
-
-.answer:disabled {
- cursor:default;
-}
-
-.correct {
- background:#baf2ce!important;
- border-color:#25a65a!important;
-}
-
-.wrong {
- background:#f8f5ff!important;
- border-color:#e5dafa!important;
-}
-
-.feedback {
- margin:20px 0;
- font-size:38px;
- font-weight:bold;
- display:none;
-}
-
-.feedback.bad {
- display:block;
- color:#e32636;
-}
-
-.feedback.good {
- display:block;
- color:#25a65a;
-}
-
-.next {
- background:#713bc0;
- color:white;
- border:0;
- padding:15px 35px;
- border-radius:12px;
- font-size:17px;
- font-weight:bold;
- cursor:pointer;
- margin-top:20px;
-}
-
-.next:hover {
- background:#51299b;
+    font-size: 24px;
 }
 
 .hidden {
- display:none!important;
+    display: none !important;
+}
+
+.menu-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.topic {
+    padding: 22px 10px;
+    border: none;
+    border-radius: 15px;
+    background: #713bc0;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.topic:hover {
+    background: #51299b;
+    transform: scale(1.04);
+}
+
+.topic:last-child {
+    grid-column: 1 / 3;
+    width: 65%;
+    justify-self: center;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 0;
+    color: #6336b5;
+    font-weight: bold;
+}
+
+.bar {
+    height: 10px;
+    overflow: hidden;
+    background: #eee;
+    border-radius: 10px;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: #8b4ee8;
+    transition: width .3s;
+}
+
+#question {
+    min-height: 65px;
+    margin: 30px 0;
+    font-size: 24px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.answer {
+    min-height: 60px;
+    padding: 15px 10px;
+    border: 2px solid #e5dafa;
+    border-radius: 13px;
+    background: #f8f5ff;
+    color: #39236d;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.answer:hover:not(:disabled) {
+    background: #e9ddff;
+    transform: scale(1.03);
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+.answer.correct {
+    background: #baf2ce;
+    border-color: #25a65a;
+}
+
+.answer.wrong {
+    background: #ffd6d6;
+    border-color: #e32636;
+}
+
+.feedback {
+    margin: 20px 0;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.feedback.good {
+    color: #25a65a;
+}
+
+.feedback.bad {
+    color: #e32636;
+}
+
+.next {
+    margin-top: 20px;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 12px;
+    background: #713bc0;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.next:hover {
+    background: #51299b;
 }
 
 #result {
- padding:20px;
+    padding: 20px;
 }
 
 #result h2 {
- color:#713bc0;
- font-size:30px;
+    color: #713bc0;
+    font-size: 30px;
 }
 
 .score {
- font-size:26px;
- font-weight:bold;
- color:#5635a5;
- margin:25px;
+    margin: 25px;
+    color: #5635a5;
+    font-size: 28px;
+    font-weight: bold;
 }
 
-@media(max-width:400px) {
- .game {
-  padding:20px;
- }
- .topic {
-  font-size:16px;
- }
- #question {
-  font-size:21px;
- }
+#message {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@media(max-width: 400px) {
+    .game {
+        padding: 20px;
+    }
+
+    .topic {
+        font-size: 16px;
+    }
+
+    #question {
+        font-size: 21px;
+    }
+
+    .answer {
+        font-size: 16px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="game" id="game">
+<div class="game">
 
-<!-- ANA MENÜ -->
-<div id="menu">
+    <!-- ANA MENÜ -->
+    <div id="menu">
 
-<h1>Matematik Quiz</h1>
+        <h1>Matematik Quiz</h1>
+        <p>9. Sınıf Matematik Testi</p>
 
-<div class="menu-buttons">
+        <div class="menu-buttons">
 
-<button class="topic" onclick="startQuiz('mutlak')">
-Mutlak Değer
-</button>
+            <button class="topic" data-topic="mutlak">
+                Mutlak Değer
+            </button>
 
-<button class="topic" onclick="startQuiz('koklu')">
-Köklü Sayılar
-</button>
+            <button class="topic" data-topic="koklu">
+                Köklü Sayılar
+            </button>
 
-<button class="topic" onclick="startQuiz('uslu')">
-Üslü Sayılar
-</button>
+            <button class="topic" data-topic="uslu">
+                Üslü Sayılar
+            </button>
 
-</div>
-</div>
+        </div>
+    </div>
 
-<!-- QUIZ -->
-<div id="quiz" class="hidden">
+    <!-- QUIZ -->
+    <div id="quiz" class="hidden">
 
-<div class="info">
-<span id="topicName">Matematik</span>
-&nbsp; | &nbsp;
-<span id="number">Soru: 1 / 10</span>
-</div>
+        <div class="info">
+            <span id="topicName"></span>
+            <span id="number"></span>
+        </div>
 
-<div class="bar">
-<div class="progress" id="progress"></div>
-</div>
+        <div class="bar">
+            <div class="progress" id="progress"></div>
+        </div>
 
-<h2 id="question"></h2>
+        <h2 id="question"></h2>
 
-<div class="answers" id="answers"></div>
+        <div class="answers" id="answers"></div>
 
-<div id="feedback" class="feedback"></div>
+        <div id="feedback" class="feedback"></div>
 
-<button class="next hidden" id="next" onclick="nextQuestion()">
-Sonraki Soru
-</button>
+        <button class="next hidden" id="next">
+            Sonraki Soru
+        </button>
 
-</div>
+    </div>
 
-<!-- SONUÇ -->
-<div id="result" class="hidden">
+    <!-- SONUÇ -->
+    <div id="result" class="hidden">
 
-<h2>Quiz Tamamlandı!</h2>
+        <h2>Quiz Tamamlandı!</h2>
 
-<p id="resultTopic"></p>
+        <p id="resultTopic"></p>
 
-<div class="score" id="score"></div>
+        <div class="score" id="score"></div>
 
-<p id="message"></p>
+        <p id="message"></p>
 
-<button class="next" onclick="restartQuiz()">
-Tekrar Oyna
-</button>
+        <button class="next" id="restart">
+            Tekrar Oyna
+        </button>
 
-<br>
+        <br>
 
-<button class="next" onclick="goHome()">
-Ana Menü
-</button>
+        <button class="next" id="home">
+            Ana Menü
+        </button>
 
-</div>
+    </div>
 
 </div>
 
 <script>
 
-// ÜSLÜ SAYILAR
-// Gönderdiğin kodla tamamen aynı 10 soru.
+// SORULAR
 
-const usluQuestions = [
-{
-q:"2³ işleminin sonucu kaçtır?",
-a:["6","8","9","12"],c:1
-},
-{
-q:"5² işleminin sonucu kaçtır?",
-a:["10","15","25","50"],c:2
-},
-{
-q:"3⁴ işleminin sonucu kaçtır?",
-a:["27","64","81","12"],c:2
-},
-{
-q:"2⁰ işleminin sonucu kaçtır?",
-a:["0","1","2","10"],c:1
-},
-{
-q:"10³ işleminin sonucu kaçtır?",
-a:["100","1000","10000","30"],c:1
-},
-{
-q:"4² + 2³ işleminin sonucu kaçtır?",
-a:["20","24","16","32"],c:1
-},
-{
-q:"2⁵ ÷ 2² işleminin sonucu kaçtır?",
-a:["4","6","8","16"],c:2
-},
-{
-q:"3² × 3³ işleminin sonucu kaçtır?",
-a:["81","243","729","27"],c:1
-},
-{
-q:"(-2)⁴ işleminin sonucu kaçtır?",
-a:["-16","-8","8","16"],c:3
-},
-{
-q:"5⁰ + 2³ işleminin sonucu kaçtır?",
-a:["8","9","10","13"],c:1
-}
-];
+const questionsData = {
 
-// MUTLAK DEĞER
-const mutlakQuestions = [
-{
-q:"|-8| işleminin sonucu kaçtır?",
-a:["-8","8","0","16"],c:1
-},
-{
-q:"|5| + |-3| işleminin sonucu kaçtır?",
-a:["2","8","-8","15"],c:1
-},
-{
-q:"|-12| - |4| işleminin sonucu kaçtır?",
-a:["16","8","-8","4"],c:1
-},
-{
-q:"|0| işleminin sonucu kaçtır?",
-a:["1","-1","0","10"],c:2
-},
-{
-q:"|-7| × |2| işleminin sonucu kaçtır?",
-a:["9","14","-14","5"],c:1
-},
-{
-q:"|−15| ÷ |3| işleminin sonucu kaçtır?",
-a:["3","5","-5","12"],c:1
-},
-{
-q:"|x| = 6 ise x hangi değerleri alabilir?",
-a:["Sadece 6","Sadece -6","6 ve -6","0 ve 6"],c:2
-},
-{
-q:"|-4| + |−6| − |2| işleminin sonucu kaçtır?",
-a:["4","8","12","10"],c:1
-},
-{
-q:"|3 − 9| işleminin sonucu kaçtır?",
-a:["-6","6","12","-12"],c:1
-},
-{
-q:"|−5| + |−5| işleminin sonucu kaçtır?",
-a:["0","5","10","-10"],c:2
-}
-];
+    uslu: {
+        name: "Üslü Sayılar",
+        questions: [
+            {q:"2³ işleminin sonucu kaçtır?",a:["6","8","9","12"],c:1},
+            {q:"5² işleminin sonucu kaçtır?",a:["10","15","25","50"],c:2},
+            {q:"3⁴ işleminin sonucu kaçtır?",a:["27","64","81","12"],c:2},
+            {q:"2⁰ işleminin sonucu kaçtır?",a:["0","1","2","10"],c:1},
+            {q:"10³ işleminin sonucu kaçtır?",a:["100","1000","10000","30"],c:1},
+            {q:"4² + 2³ işleminin sonucu kaçtır?",a:["20","24","16","32"],c:1},
+            {q:"2⁵ ÷ 2² işleminin sonucu kaçtır?",a:["4","6","8","16"],c:2},
+            {q:"3² × 3³ işleminin sonucu kaçtır?",a:["81","243","729","27"],c:1},
+            {q:"(-2)⁴ işleminin sonucu kaçtır?",a:["-16","-8","8","16"],c:3},
+            {q:"5⁰ + 2³ işleminin sonucu kaçtır?",a:["8","9","10","13"],c:1}
+        ]
+    },
 
-// KÖKLÜ SAYILAR
-const kokluQuestions = [
-{
-q:"√49 işleminin sonucu kaçtır?",
-a:["6","7","8","9"],c:1
-},
-{
-q:"√81 işleminin sonucu kaçtır?",
-a:["7","8","9","10"],c:2
-},
-{
-q:"√25 + √16 işleminin sonucu kaçtır?",
-a:["7","9","11","12"],c:1
-},
-{
-q:"√100 işleminin sonucu kaçtır?",
-a:["5","10","20","100"],c:1
-},
-{
-q:"√64 − √9 işleminin sonucu kaçtır?",
-a:["3","4","5","6"],c:2
-},
-{
-q:"√36 × √4 işleminin sonucu kaçtır?",
-a:["6","12","18","24"],c:1
-},
-{
-q:"√144 ÷ √4 işleminin sonucu kaçtır?",
-a:["4","6","8","12"],c:1
-},
-{
-q:"√50 sayısının sadeleşmiş hali hangisidir?",
-a:["2√5","5√2","10√5","5√5"],c:1
-},
-{
-q:"3√2 + 2√2 işleminin sonucu kaçtır?",
-a:["5√2","6√2","5√4","√2"],c:0
-},
-{
-q:"√121 + √1 işleminin sonucu kaçtır?",
-a:["10","11","12","13"],c:2
-}
-];
+    mutlak: {
+        name: "Mutlak Değer",
+        questions: [
+            {q:"|-8| işleminin sonucu kaçtır?",a:["-8","8","0","16"],c:1},
+            {q:"|5| + |-3| işleminin sonucu kaçtır?",a:["2","8","-8","15"],c:1},
+            {q:"|-12| - |4| işleminin sonucu kaçtır?",a:["16","8","-8","4"],c:1},
+            {q:"|0| işleminin sonucu kaçtır?",a:["1","-1","0","10"],c:2},
+            {q:"|-7| × |2| işleminin sonucu kaçtır?",a:["9","14","-14","5"],c:1},
+            {q:"|-15| ÷ |3| işleminin sonucu kaçtır?",a:["3","5","-5","12"],c:1},
+            {q:"|x| = 6 ise x hangi değerleri alabilir?",a:["Sadece 6","Sadece -6","6 ve -6","0 ve 6"],c:2},
+            {q:"|-4| + |-6| - |2| işleminin sonucu kaçtır?",a:["4","8","12","10"],c:1},
+            {q:"|3 - 9| işleminin sonucu kaçtır?",a:["-6","6","12","-12"],c:1},
+            {q:"|-5| + |-5| işleminin sonucu kaçtır?",a:["0","5","10","-10"],c:2}
+        ]
+    },
+
+    koklu: {
+        name: "Köklü Sayılar",
+        questions: [
+            {q:"√49 işleminin sonucu kaçtır?",a:["6","7","8","9"],c:1},
+            {q:"√81 işleminin sonucu kaçtır?",a:["7","8","9","10"],c:2},
+            {q:"√25 + √16 işleminin sonucu kaçtır?",a:["7","9","11","12"],c:1},
+            {q:"√100 işleminin sonucu kaçtır?",a:["5","10","20","100"],c:1},
+            {q:"√64 - √9 işleminin sonucu kaçtır?",a:["3","4","5","6"],c:2},
+            {q:"√36 × √4 işleminin sonucu kaçtır?",a:["6","12","18","24"],c:1},
+            {q:"√144 ÷ √4 işleminin sonucu kaçtır?",a:["4","6","8","12"],c:1},
+            {q:"√50 sayısının sadeleşmiş hali hangisidir?",a:["2√5","5√2","10√5","5√5"],c:1},
+            {q:"3√2 + 2√2 işleminin sonucu kaçtır?",a:["5√2","6√2","5√4","√2"],c:0},
+            {q:"√121 + √1 işleminin sonucu kaçtır?",a:["10","11","12","13"],c:2}
+        ]
+    }
+
+};
+
+// OYUN DEĞİŞKENLERİ
 
 let questions = [];
 let current = 0;
-let answered = false;
 let score = 0;
+let answered = false;
 let selectedTopic = "";
 
+// HTML ELEMANLARI
+
+const menu = document.getElementById("menu");
+const quiz = document.getElementById("quiz");
+const result = document.getElementById("result");
+
+const questionElement = document.getElementById("question");
+const answersElement = document.getElementById("answers");
+const feedback = document.getElementById("feedback");
+const nextButton = document.getElementById("next");
+const progress = document.getElementById("progress");
+
 // QUIZ BAŞLAT
+
 function startQuiz(topic) {
 
-if(topic==="uslu") {
- questions=usluQuestions;
- selectedTopic="Üslü Sayılar";
-}
+    const data = questionsData[topic];
 
-if(topic==="mutlak") {
- questions=mutlakQuestions;
- selectedTopic="Mutlak Değer";
-}
+    if (!data) return;
 
-if(topic==="koklu") {
- questions=kokluQuestions;
- selectedTopic="Köklü Sayılar";
-}
+    questions = data.questions;
+    selectedTopic = data.name;
 
-current=0;
-score=0;
+    current = 0;
+    score = 0;
 
-document.getElementById("menu").classList.add("hidden");
-document.getElementById("result").classList.add("hidden");
-document.getElementById("quiz").classList.remove("hidden");
+    menu.classList.add("hidden");
+    result.classList.add("hidden");
+    quiz.classList.remove("hidden");
 
-document.getElementById("topicName").textContent=selectedTopic;
+    document.getElementById("topicName").textContent = selectedTopic;
 
-loadQuestion();
+    loadQuestion();
 }
 
 // SORU YÜKLE
+
 function loadQuestion() {
 
-answered=false;
+    answered = false;
 
-const q=questions[current];
+    const q = questions[current];
 
-document.getElementById("number").textContent=
-"Soru: "+(current+1)+" / 10";
+    document.getElementById("number").textContent =
+        "Soru: " + (current + 1) + " / " + questions.length;
 
-document.getElementById("progress").style.width=
-(current/10*100)+"%";
+    progress.style.width =
+        (current / questions.length * 100) + "%";
 
-document.getElementById("question").textContent=q.q;
+    questionElement.textContent = q.q;
 
-document.getElementById("next").classList.add("hidden");
+    answersElement.innerHTML = "";
 
-const feedback=document.getElementById("feedback");
-feedback.className="feedback";
-feedback.textContent="";
+    feedback.textContent = "";
+    feedback.className = "feedback";
 
-const area=document.getElementById("answers");
-area.innerHTML="";
+    nextButton.classList.add("hidden");
+    nextButton.textContent =
+        current === questions.length - 1 ? "Bitir" : "Sonraki Soru";
 
-q.a.forEach((answer,i)=>{
+    q.a.forEach((answer, index) => {
 
-const btn=document.createElement("button");
+        const button = document.createElement("button");
 
-btn.className="answer";
-btn.textContent=String.fromCharCode(65+i)+") "+answer;
-btn.onclick=()=>checkAnswer(i,btn);
+        button.className = "answer";
+        button.textContent =
+            String.fromCharCode(65 + index) + ") " + answer;
 
-area.appendChild(btn);
+        button.addEventListener("click", function() {
+            checkAnswer(index);
+        });
 
-});
+        answersElement.appendChild(button);
 
+    });
 }
 
 // CEVAP KONTROL
-function checkAnswer(choice,btn) {
 
-if(answered)return;
+function checkAnswer(choice) {
 
-answered=true;
+    if (answered) return;
 
-const q=questions[current];
+    answered = true;
 
-const buttons=document.querySelectorAll(".answer");
+    const q = questions[current];
+    const buttons = answersElement.querySelectorAll(".answer");
 
-buttons.forEach(b=>b.disabled=true);
+    buttons.forEach(button => {
+        button.disabled = true;
+    });
 
-const feedback=document.getElementById("feedback");
+    if (choice === q.c) {
 
-if(choice===q.c) {
+        buttons[choice].classList.add("correct");
 
-btn.classList.add("correct");
-feedback.innerHTML="✓ DOĞRU";
-feedback.className="feedback good";
-score++;
+        feedback.textContent = "✓ DOĞRU!";
+        feedback.className = "feedback good";
 
-} else {
+        score++;
 
-feedback.innerHTML="✖<br>YANLIŞ";
-feedback.className="feedback bad";
+    } else {
 
-}
+        buttons[choice].classList.add("wrong");
+        buttons[q.c].classList.add("correct");
 
-document.getElementById("next").classList.remove("hidden");
+        feedback.textContent =
+            "✖ YANLIŞ! Doğru cevap: " + q.a[q.c];
 
-if(current===9) {
-document.getElementById("next").textContent="Bitir";
-}
+        feedback.className = "feedback bad";
 
+    }
+
+    nextButton.classList.remove("hidden");
+
+    progress.style.width =
+        ((current + 1) / questions.length * 100) + "%";
 }
 
 // SONRAKİ SORU
+
 function nextQuestion() {
 
-current++;
+    if (!answered) return;
 
-if(current<10) {
+    current++;
 
-loadQuestion();
-
-} else {
-
-showResult();
-
-}
+    if (current < questions.length) {
+        loadQuestion();
+    } else {
+        showResult();
+    }
 
 }
 
 // SONUÇ EKRANI
+
 function showResult() {
 
-document.getElementById("quiz").classList.add("hidden");
-document.getElementById("result").classList.remove("hidden");
+    quiz.classList.add("hidden");
+    result.classList.remove("hidden");
 
-document.getElementById("resultTopic").textContent=
-selectedTopic+" testi tamamlandı.";
+    document.getElementById("resultTopic").textContent =
+        selectedTopic + " testi tamamlandı.";
 
-document.getElementById("score").textContent=
-"10 soruda "+score+" doğru";
+    document.getElementById("score").textContent =
+        questions.length + " soruda " + score + " doğru";
 
-let message="";
+    const percentage = score / questions.length * 100;
 
+    let message = "";
 
-document.getElementById("message").textContent=message;
+    if (percentage === 100) {
+        message = "🏆 Mükemmel! Bütün soruları doğru yaptın!";
+    } else if (percentage >= 80) {
+        message = "🌟 Harika! Çok başarılısın!";
+    } else if (percentage >= 60) {
+        message = "👏 Güzel iş! Biraz daha çalışabilirsin.";
+    } else if (percentage >= 40) {
+        message = "💪 Pes etme, tekrar dene!";
+    } else {
+        message = "📚 Konuyu tekrar edip yeniden denemelisin.";
+    }
 
+    document.getElementById("message").textContent = message;
 }
 
 // TEKRAR OYNA
+
 function restartQuiz() {
 
-current=0;
-score=0;
+    current = 0;
+    score = 0;
 
-document.getElementById("result").classList.add("hidden");
-document.getElementById("quiz").classList.remove("hidden");
+    result.classList.add("hidden");
+    quiz.classList.remove("hidden");
 
-loadQuestion();
+    loadQuestion();
 
 }
 
 // ANA MENÜ
+
 function goHome() {
 
-document.getElementById("quiz").classList.add("hidden");
-document.getElementById("result").classList.add("hidden");
-document.getElementById("menu").classList.remove("hidden");
+    quiz.classList.add("hidden");
+    result.classList.add("hidden");
+    menu.classList.remove("hidden");
 
 }
+
+// BUTONLAR
+
+document.querySelectorAll(".topic").forEach(button => {
+
+    button.addEventListener("click", () => {
+        startQuiz(button.dataset.topic);
+    });
+
+});
+
+nextButton.addEventListener("click", nextQuestion);
+
+document.getElementById("restart").addEventListener("click", restartQuiz);
+
+document.getElementById("home").addEventListener("click", goHome);
 
 </script>
 
